@@ -41,5 +41,8 @@ npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# ── 本地开发笔记 / 工具目录（不属于项目源码）──
+.workbuddy/
+
 # ── pkg 缓存 ──
 .pkg-cache/
