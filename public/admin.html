@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>管理后台 · VoiceNest</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ===== 登录 ===== -->
+  <div id="login-screen" class="screen active admin-center">
+    <div class="admin-card glass">
+      <div class="admin-logo">🛠️</div>
+      <h1>管理后台</h1>
+      <p class="admin-sub">VoiceNest 局域网语音对讲</p>
+      <div class="form-group">
+        <label for="admin-user">账号</label>
+        <input type="text" id="admin-user" placeholder="管理员账号" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="admin-pass">密码</label>
+        <input type="password" id="admin-pass" placeholder="密码" autocomplete="current-password" />
+      </div>
+      <button id="login-btn" class="btn btn-primary">登 录</button>
+      <div id="login-error" class="error-toast hidden"></div>
+      <p class="admin-hint">账号密码存放在服务器根目录 admin.json，修改文件即时生效（无需重启）</p>
+    </div>
+  </div>
+
+  <!-- ===== 管理面板 ===== -->
+  <div id="panel-screen" class="screen admin-panel-screen">
+    <div class="admin-wrap">
+
+      <header class="admin-header glass">
+        <div class="admin-header-left">
+          <span class="admin-header-icon">🛠️</span>
+          <div>
+            <div class="admin-header-title">VoiceNest 管理后台</div>
+            <div class="admin-header-sub" id="server-info"></div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-danger btn-sm">退出登录</button>
+      </header>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="rooms">🏫 班级房间</button>
+        <button class="admin-tab" data-tab="ips">🖥️ IP 管理</button>
+      </div>
+
+      <!-- 房间管理 -->
+      <section id="tab-rooms" class="admin-tab-body active">
+        <div class="admin-card glass">
+          <h2 class="admin-card-title">创建班级房间</h2>
+          <div class="admin-row">
+            <input type="text" id="new-room-name" placeholder="例如：七1班" maxlength="40" />
+            <button id="create-room-btn" class="btn btn-primary">创建</button>
+          </div>
+        </div>
+
+        <div class="admin-card glass">
+          <h2 class="admin-card-title">房间列表 <span class="admin-count" id="rooms-count">0</span></h2>
+          <div id="rooms-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- IP 管理 -->
+      <section id="tab-ips" class="admin-tab-body">
+        <div class="admin-card glass">
+          <h2 class="admin-card-title">手动添加 IP</h2>
+          <div class="admin-row">
+            <input type="text" id="new-ip" placeholder="例如：192.168.1.50" />
+            <input type="text" id="new-ip-name" placeholder="命名（可选），如：七1班讲台" maxlength="30" />
+            <button id="add-ip-btn" class="btn btn-primary">添加</button>
+          </div>
+          <p class="admin-hint">所有访问过系统的 IP 会自动记录在此。命名后，该设备进入系统将强制显示此昵称。</p>
+        </div>
+
+        <div class="admin-card glass">
+          <h2 class="admin-card-title">IP 配置列表 <span class="admin-count" id="ips-count">0</span></h2>
+          <div id="ips-list" class="admin-list"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

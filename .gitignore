@@ -1,0 +1,45 @@
+# ── 依赖 ──
+node_modules/
+
+# ── 构建产物（用户自行 npm run build 生成）──
+dist/
+*.exe
+
+# ── 运行时数据（首次启动自动生成，可能包含密码与内网 IP，禁止提交）──
+admin.json
+rooms.json
+ip_config.json
+
+# ── 自签名证书（启动时内存生成，若导出为文件也不提交）──
+*.pem
+*.key
+*.crt
+*.cert
+
+# ── 环境变量 ──
+.env
+.env.local
+.env.*.local
+
+# ── 系统文件 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── 编辑器 / IDE ──
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── 日志 ──
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── pkg 缓存 ──
+.pkg-cache/

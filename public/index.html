@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>VoiceNest · 局域网语音对讲</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== 拉黑拦截页 ===== -->
+  <div id="blocked-screen" class="screen blocked-screen hidden">
+    <div class="blocked-card glass">
+      <div class="blocked-icon">⛔</div>
+      <h1>无法访问</h1>
+      <p id="blocked-message">你的 IP 已被管理员限制访问</p>
+    </div>
+  </div>
+
+  <!-- ===== 班级选择大厅 ===== -->
+  <div id="lobby-screen" class="screen active">
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <div class="lobby-container">
+      <header class="lobby-header">
+        <div class="logo">
+          <div class="logo-icon">🎙️</div>
+          <div>
+            <h1 class="brand-title">VoiceNest</h1>
+            <p class="subtitle">局域网语音对讲 · 选择你想对讲的班级</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="card glass">
+        <div class="form-group">
+          <label for="username-input">你的名字（可选）</label>
+          <input type="text" id="username-input" placeholder="例如：小明" maxlength="30" autocomplete="off" />
+          <div id="ip-named-tip" class="ip-named-tip hidden"></div>
+        </div>
+
+        <div class="room-list-section">
+          <div class="room-list-header">
+            <span>班级房间</span>
+            <span class="room-count" id="room-count">0</span>
+          </div>
+          <div id="room-list" class="room-list">
+            <div class="room-list-empty">暂无开放班级，请联系管理员创建</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-hint">进入班级后请按住「说话」按钮发言 · 松开自动静音</p>
+    </div>
+  </div>
+
+  <!-- ===== 语音房间 ===== -->
+  <div id="room-screen" class="screen">
+    <div class="room-layout">
+
+      <header class="sidebar-header">
+        <div class="room-info">
+          <div class="room-badge">🎙️</div>
+          <div>
+            <div class="room-name" id="display-room-name">班级</div>
+            <div class="room-code-display">房间号: <span id="display-room-code">------</span></div>
+          </div>
+        </div>
+        <button id="leave-btn" class="btn btn-danger btn-sm">离开</button>
+      </header>
+
+      <div class="participants-section" id="participants-strip">
+        <div id="participants-list" class="participants-list"></div>
+      </div>
+
+      <main class="room-main">
+        <section class="voice-section">
+          <div id="voice-grid" class="voice-grid"></div>
+        </section>
+
+        <div class="controls-bar glass">
+          <div class="controls-left">
+            <button id="settings-toggle-btn" class="icon-btn">⚙️</button>
+          </div>
+
+          <div class="controls-center">
+            <button id="ptt-btn">🎤 按住说话</button>
+          </div>
+
+          <div class="controls-right">
+            <button id="chat-toggle-btn" class="icon-btn">
+              💬
+              <span class="chat-badge hidden" id="chat-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="settings-panel" class="settings-panel glass hidden">
+          <div class="chat-header">
+            <span>音频设置</span>
+            <button id="settings-close-btn" class="icon-btn sm">✕</button>
+          </div>
+          <div class="settings-body">
+            <div class="form-group">
+              <label for="mic-select-room">🎤 麦克风</label>
+              <select id="mic-select-room" class="device-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="out-select-room">🔊 音频输出</label>
+              <select id="out-select-room" class="device-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-panel" class="chat-panel glass hidden">
+          <div class="chat-header">
+            <span>聊天</span>
+            <button id="chat-close-btn" class="icon-btn sm">✕</button>
+          </div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="消息…" maxlength="500" autocomplete="off" />
+            <button id="chat-send-btn" class="btn btn-primary btn-sm">发送</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 自动进房（应用模式）遮罩：麦克风被浏览器拦截时点一下即可 -->
+  <div id="autostart-overlay" class="overlay hidden">
+    <div class="autostart-card glass">
+      <div class="autostart-icon">🎙️</div>
+      <p id="autostart-text">正在进入班级…</p>
+      <button id="autostart-btn" class="btn btn-primary hidden">点击开始对讲</button>
+      <button id="autostart-skip" class="autostart-skip">手动选择其他班级</button>
+    </div>
+  </div>
+
+  <div id="connecting-overlay" class="overlay hidden">
+    <div class="spinner"></div>
+    <p>连接中…</p>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

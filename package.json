@@ -1,0 +1,41 @@
+{
+  "name": "voicenest",
+  "version": "3.0.0",
+  "description": "VoiceNest —— 局域网多人语音对讲系统：WebRTC 点对点音频 + Node.js 信令服务，支持多房间、按住说话、IP 管理与免点击自动进房",
+  "author": "VoiceNest Contributors",
+  "license": "MIT",
+  "keywords": [
+    "voip",
+    "webrtc",
+    "lan",
+    "voice-chat",
+    "push-to-talk",
+    "ptt",
+    "self-hosted",
+    "local-network",
+    "websocket",
+    "classroom"
+  ],
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "pkg server.js --targets node18-win-x64 --output \"dist/VoiceNest.exe\" --compress GZip"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-forge": "^1.4.0",
+    "selfsigned": "^5.5.0",
+    "uuid": "^9.0.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "targets": ["node18-win-x64"],
+    "outputPath": "dist"
+  }
+}

@@ -1,0 +1,286 @@
+/* ===========================
+   管理后台 – admin.css
+   =========================== */
+
+.admin-body { min-height: 100vh; }
+
+.admin-center {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.admin-card {
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-logo { font-size: 2.5rem; text-align: center; }
+#login-screen h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #fff 30%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.admin-sub {
+  text-align: center;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  margin-top: -0.5rem;
+}
+.admin-hint {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ── 登录卡片宽度 ── */
+#login-screen .admin-card { width: 100%; max-width: 380px; }
+
+/* ═══════════ 面板布局 ═══════════ */
+.admin-panel-screen { display: none; overflow-y: auto; }
+.admin-panel-screen.active { display: block; }
+
+.admin-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-header {
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
+  gap: 1rem;
+}
+.admin-header-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1 1 240px; }
+.admin-header-icon { font-size: 1.8rem; flex-shrink: 0; }
+.admin-header-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.admin-header-sub {
+  font-size: 0.7rem;
+  color: var(--text-2);
+  font-family: monospace;
+  margin-top: 3px;
+  white-space: pre-line;
+  word-break: break-all;
+}
+/* 顶栏里的按钮不要被 .btn 的 100% 宽度撑开 */
+.admin-header .btn {
+  width: auto;
+  flex-shrink: 0;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+/* ── Tabs ── */
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+.admin-tab {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.admin-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+}
+.admin-tab-body { display: none; flex-direction: column; gap: 1rem; }
+.admin-tab-body.active { display: flex; }
+
+.admin-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-count {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ── 行布局 ── */
+.admin-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.admin-row input {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+.admin-row input:focus { border-color: var(--accent); }
+.admin-row .btn { width: auto; flex-shrink: 0; }
+
+/* ── 列表 ── */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.admin-empty {
+  color: var(--text-3);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1.25rem;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+}
+.admin-item-main {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1;
+}
+.admin-item-name { font-weight: 600; font-size: 0.95rem; word-break: break-all; }
+.admin-item-meta { font-size: 0.72rem; color: var(--text-2); margin-top: 2px; }
+.admin-item-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+.admin-item input.admin-name-input {
+  width: 160px;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+}
+.admin-item input.admin-name-input:focus { border-color: var(--accent); }
+
+/* ── 绑定班级下拉框 ── */
+/* 原生 select 必须声明 color-scheme: dark，否则展开的选项弹层是白底白字 */
+.admin-body, .admin-body input, .admin-body select, .admin-body option {
+  color-scheme: dark;
+}
+.admin-room-select {
+  flex: 0 0 auto;
+  width: 138px;
+  max-width: 45vw;
+  background: var(--surface-2);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  padding: 0.45rem 0.4rem 0.45rem 0.55rem;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.admin-room-select:focus { border-color: var(--accent); }
+.admin-room-select option {
+  background: #1a1d2e;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.admin-room-select option:checked {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+
+/* ── 小按钮 / 徽标 ── */
+.btn-xs {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  width: auto;
+}
+.btn-xs.save { background: rgba(124, 92, 252, 0.2); color: #c4b5fd; border: 1px solid rgba(124, 92, 252, 0.4); }
+.btn-xs.del  { background: rgba(252, 92, 124, 0.12); color: var(--danger); border: 1px solid rgba(252, 92, 124, 0.35); }
+
+.badge-online {
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+.badge-online.on  { background: rgba(76, 252, 140, 0.15); color: var(--success); border: 1px solid rgba(76, 252, 140, 0.35); }
+.badge-online.off { background: rgba(255, 255, 255, 0.06); color: var(--text-3); border: 1px solid var(--border); }
+
+.badge-blocked {
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: rgba(252, 92, 124, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(252, 92, 124, 0.35);
+  flex-shrink: 0;
+}
+
+/* ── 拉黑开关 ── */
+.block-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+.block-toggle input { accent-color: var(--danger); cursor: pointer; }
+
+@media (max-width: 560px) {
+  .admin-item { flex-direction: column; align-items: stretch; }
+  .admin-item-actions { justify-content: flex-end; }
+}
